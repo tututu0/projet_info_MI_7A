@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surveillance — Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='graphes.js') }}" defer ></script>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">Surveillance</div>
+
+  <div class="theme">
+    <button class="active" id="lightBtn" onclick="setTheme('light')">☼ Clair</button>
+    <button id="darkBtn" onclick="setTheme('dark')">☾ Sombre</button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="warning" viewBox="0 0 60 60" fill="none">
+    <path d="M25 5 Q30 -1 35 7 L56 45 Q60 52 52 52 H8 Q0 52 4 45 Z"
+      fill="#fff0e9" stroke="#ef5727" stroke-width="2.5"/>
+    <path d="M30 16 V32" stroke="#ef5727" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="30" cy="40" r="2" fill="#ef5727"/>
+  </svg>
+
+  <h1>Alarme activée</h1>
+  <p>4 types d'anomalies détectés simultanément</p>
+  <span class="alert-pill">4 types d'anomalies = 1 alarme</span>
+</section>
+
+<!-- Anomalies -->
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Anomalies par heure</h2>
+      <p class="subtitle">Aujourd'hui · De 0 à 4 types d'anomalies activés</p>
+    </div>
+    <button class="explore" onclick="window.location.href='/details'">
+      Explorer　 →
+    </button>
+  </div>
+
+  <div class="chart-label">Types activés</div>
+
+  <svg class="chart" viewBox="0 0 820 140" preserveAspectRatio="none">
+    <g>
+      <line class="grid-line" x1="34" y1="14" x2="812" y2="14"/>
+      <line class="grid-line" x1="34" y1="40" x2="812" y2="40"/>
+      <line class="grid-line" x1="34" y1="66" x2="812" y2="66"/>
+      <line class="grid-line" x1="34" y1="92" x2="812" y2="92"/>
+      <line class="grid-line" x1="34" y1="118" x2="812" y2="118"/>
+
+      <text x="15" y="17">4</text>
+      <text x="15" y="43">3</text>
+      <text x="15" y="69">2</text>
+      <text x="15" y="95">1</text>
+      <text x="15" y="121">0</text>
+    </g>
+
+    <path id="anomalyArea"
+      d="M34 118 H138 V92 H207 V118 H276 V92 H311 V66 H380 V92 H449 V66 H484 V40 H518 V66 H587 V92 H622 V66 H656 V40 H691 V66 H726 V40 H760 V14 H795 V40 H812 V14 V118 H34 Z"
+      fill="#f05223" opacity=".09"/>
+
+    <path id="anomalyLine"
+      d="M34 118 H138 V92 H207 V118 H276 V92 H311 V66 H380 V92 H449 V66 H484 V40 H518 V66 H587 V92 H622 V66 H656 V40 H691 V66 H726 V40 H760 V14 H795 V40 H812 V14"
+      fill="none" stroke="#f05223" stroke-width="1.6"
+      vector-effect="non-scaling-stroke"/>
+
+    <g>
+      <text x="34" y="137" text-anchor="middle">00 h</text>
+      <text x="138" y="137" text-anchor="middle">03 h</text>
+      <text x="241" y="137" text-anchor="middle">06 h</text>
+      <text x="345" y="137" text-anchor="middle">09 h</text>
+      <text x="449" y="137" text-anchor="middle">12 h</text>
+      <text x="553" y="137" text-anchor="middle">15 h</text>
+      <text x="656" y="137" text-anchor="middle">18 h</text>
+      <text x="760" y="137" text-anchor="middle">21 h</text>
+      <text x="812" y="137" text-anchor="middle">23 h</text>
+    </g>
+  </svg>
+  <div class="axis-label">Heure</div>
+</section>
+
+<!-- Mesures -->
+<section class="panel" id="details">
+  <div>
+    <h2>Détail des mesures</h2>
+    <p class="subtitle" id="description">Évolution de la luminosité sur les dernières 24 heures</p>
+  </div>
+
+  <div class="tabs-row">
+    <div class="tabs">
+      <button class="active" onclick="changeMetric('luminosite',this)">Luminosité</button>
+      <button onclick="changeMetric('son',this)">Son</button>
+      <button onclick="changeMetric('temperature',this)">Température</button>
+      <button onclick="changeMetric('mouvement',this)">Taux de mouvement</button>
+    </div>
+
+    <div class="period">
+      <span>Période</span>
+      <select id="period" onchange="changePeriod()">
+        <option value="1h">1 h</option>
+        <option value="1j" selected>1 j</option>
+        <option value="1s">1 semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="chart-label" id="unit">Luminosité (lx)</div>
+
+  <svg class="chart" viewBox="0 0 820 140" preserveAspectRatio="none">
+    <g id="measurementGrid">
+      <line class="grid-line" x1="34" y1="14" x2="812" y2="14"/>
+      <line class="grid-line" x1="34" y1="38" x2="812" y2="38"/>
+      <line class="grid-line" x1="34" y1="62" x2="812" y2="62"/>
+      <line class="grid-line" x1="34" y1="86" x2="812" y2="86"/>
+      <line class="grid-line" x1="34" y1="110" x2="812" y2="110"/>
+
+      <text x="5" y="17" id="y0">1000</text>
+      <text x="8" y="41" id="y1">750</text>
+      <text x="8" y="65" id="y2">500</text>
+      <text x="8" y="89" id="y3">250</text>
+      <text x="15" y="113" id="y4">0</text>
+    </g>
+
+    <path id="measureArea"
+      d="M34 101 Q55 100 70 101 T105 102 T140 101 T175 101 T210 100 T245 95 T280 85 T315 73 T350 77 T385 62 T420 65 T455 50 T490 45 T525 54 T560 57 T595 42 T630 38 T665 45 T700 35 T735 41 T770 29 T812 27 L812 110 L34 110 Z"
+      fill="#287b91" opacity=".07"/>
+
+    <path id="measureLine"
+      d="M34 101 Q55 100 70 101 T105 102 T140 101 T175 101 T210 100 T245 95 T280 85 T315 73 T350 77 T385 62 T420 65 T455 50 T490 45 T525 54 T560 57 T595 42 T630 38 T665 45 T700 35 T735 41 T770 29 T812 27"
+      fill="none" stroke="#287b91" stroke-width="1.7"
+      stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+
+    <g id="measureXAxis"></g>
+  </svg>
+
+  <div class="axis-label">Heure</div>
+</section>
+
+
+</div>
+
+
+</body>
+</html>

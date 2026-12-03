@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #1d2939;
+  --muted: #84909e;
+  --border: #e3e6e9;
+  --grid: #e9ecef;
+  --orange: #f05223;
+  --orange-bg: #fff0e9;
+  --blue: #287b91;
+  --blue-bg: #edf5f6;
+  --tab-bg: #f0f2f5;
+}
+
+.dark {
+  --bg: #111820;
+  --surface: #19232e;
+  --text: #edf2f7;
+  --muted: #a0adbb;
+  --border: #34404d;
+  --grid: #34404d;
+  --orange-bg: #42271f;
+  --blue-bg: #203944;
+  --tab-bg: #26313d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  transition: .25s;
+}
+
+.container {
+  max-width: 888px;
+  margin: auto;
+  padding: 25px 0;
+  width: calc(100% - 48px);
+}
+
+header {
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.theme {
+  display: flex;
+  gap: 5px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--tab-bg);
+  border-radius: 8px;
+}
+
+.theme button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.theme button.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px #00000012;
+}
+
+.hero {
+  text-align: center;
+  padding: 28px 0 34px;
+}
+
+.warning {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 23px;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0 0 13px;
+}
+
+.alert-pill {
+  display: inline-block;
+  background: var(--orange-bg);
+  color: #c84a22;
+  border-radius: 20px;
+  padding: 5px 35px;
+  font-size: 9px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 19px 22px 13px;
+  margin-bottom: 16px;
+  background: var(--surface);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.panel h2 {
+  font-size: 14px;
+  margin: 0 0 5px;
+  font-weight: 650;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 9px;
+  margin: 0;
+}
+
+.explore {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 7px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.explore:hover {
+  background: var(--tab-bg);
+}
+
+.chart-label {
+  font-size: 9px;
+  color: var(--muted);
+  margin: 18px 0 5px;
+}
+
+.chart {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.chart text {
+  font-family: 'Inter', sans-serif;
+  fill: var(--muted);
+  font-size: 9px;
+}
+
+.grid-line {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.axis-label {
+  text-align: center;
+  font-size: 9px;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tabs {
+  background: var(--tab-bg);
+  border-radius: 9px;
+  padding: 3px;
+  display: flex;
+  flex: 1;
+  gap: 3px;
+}
+
+.tabs button {
+  flex: 1;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  padding: 9px 5px;
+  border-radius: 6px;
+  font-size: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabs button.active {
+  color: white;
+  background: #233c49;
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.period select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 10px;
+  min-width: 83px;
+  outline: none;
+}
+
+.footer {
+  font-size: 9px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+@media(max-width: 600px) {
+  .container {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+
+  .panel {
+    padding: 16px 12px 12px;
+  }
+
+  .hero {
+    padding: 35px 0 28px;
+  }
+
+  .tabs-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .tabs button {
+    min-width: 75px;
+  }
+
+  .period {
+    justify-content: space-between;
+  }
+
+  .panel h2 { font-size: 13px; }
+}
