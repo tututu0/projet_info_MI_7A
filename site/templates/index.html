@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block titre %}Vue d'ensemble{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='graphes.js') }}" defer></script>{% endblock %}
+{% block contenu %}
+
+<section class="hero">
+  <svg class="hero-icon" id="icone" viewBox="0 0 60 60" fill="none"></svg>
+  <h1 id="titre">Connexion…</h1>
+  <p id="texte">Récupération de l'état du boîtier</p>
+  <span class="pill neutral" id="pastille">—</span>
+  <div class="live" id="mesures"></div>
+  <button class="btn danger" id="boutonCouper" onclick="couperAlarme()" hidden>Couper l'alarme</button>
+</section>
+
+<!-- Anomalies -->
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Anomalies par heure</h2>
+      <p class="subtitle">Aujourd'hui · De 0 à 4 types d'anomalies activés</p>
+    </div>
+    <button class="explore" onclick="window.location.href='/historique'">Explorer →</button>
+  </div>
+
+  <div class="chart-label">Types activés</div>
+
+  <svg class="chart" viewBox="0 0 820 140" preserveAspectRatio="none">
+    <g>
+      <line class="grid-line" x1="34" y1="14" x2="812" y2="14"/>
+      <line class="grid-line" x1="34" y1="40" x2="812" y2="40"/>
+      <line class="grid-line" x1="34" y1="66" x2="812" y2="66"/>
+      <line class="grid-line" x1="34" y1="92" x2="812" y2="92"/>
+      <line class="grid-line" x1="34" y1="118" x2="812" y2="118"/>
+
+      <text x="15" y="17">4</text>
+      <text x="15" y="43">3</text>
+      <text x="15" y="69">2</text>
+      <text x="15" y="95">1</text>
+      <text x="15" y="121">0</text>
+    </g>
+
+    <path id="anomalyArea" d="" fill="#f05223" opacity=".09"/>
+    <path id="anomalyLine" d="" fill="none" stroke="#f05223" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+
+    <g>
+      <text x="34" y="137" text-anchor="middle">00 h</text>
+      <text x="138" y="137" text-anchor="middle">03 h</text>
+      <text x="241" y="137" text-anchor="middle">06 h</text>
+      <text x="345" y="137" text-anchor="middle">09 h</text>
+      <text x="449" y="137" text-anchor="middle">12 h</text>
+      <text x="553" y="137" text-anchor="middle">15 h</text>
+      <text x="656" y="137" text-anchor="middle">18 h</text>
+      <text x="760" y="137" text-anchor="middle">21 h</text>
+      <text x="812" y="137" text-anchor="middle">24 h</text>
+    </g>
+  </svg>
+  <div class="axis-label">Heure</div>
+</section>
+
+<!-- Mesures -->
+<section class="panel">
+  <div>
+    <h2>Détail des mesures</h2>
+    <p class="subtitle" id="description">Évolution de la luminosité sur les dernières 24 heures</p>
+  </div>
+
+  <div class="tabs-row">
+    <div class="tabs">
+      <button class="active" onclick="changeMetric('luminosite', this)">Luminosité</button>
+      <button onclick="changeMetric('son', this)">Son</button>
+      <button onclick="changeMetric('temperature', this)">Température</button>
+      <button onclick="changeMetric('mouvement', this)">Taux de mouvement</button>
+    </div>
+
+    <label class="field">
+      <span>Période</span>
+      <select id="period" onchange="changePeriod()">
+        <option value="1h">1 h</option>
+        <option value="1j" selected>1 j</option>
+        <option value="1s">1 semaine</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="chart-label" id="unit">Luminosité (%)</div>
+
+  <svg class="chart" viewBox="0 0 820 140" preserveAspectRatio="none">
+    <g>
+      <line class="grid-line" x1="34" y1="14" x2="812" y2="14"/>
+      <line class="grid-line" x1="34" y1="38" x2="812" y2="38"/>
+      <line class="grid-line" x1="34" y1="62" x2="812" y2="62"/>
+      <line class="grid-line" x1="34" y1="86" x2="812" y2="86"/>
+      <line class="grid-line" x1="34" y1="110" x2="812" y2="110"/>
+
+      <text x="5" y="17" id="y0">100</text>
+      <text x="8" y="41" id="y1">75</text>
+      <text x="8" y="65" id="y2">50</text>
+      <text x="8" y="89" id="y3">25</text>
+      <text x="15" y="113" id="y4">0</text>
+    </g>
+
+    <path id="measureArea" d="" fill="#287b91" opacity=".07"/>
+    <path id="measureLine" d="" fill="none" stroke="#287b91" stroke-width="1.7"
+      stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+
+    <g id="measureXAxis"></g>
+  </svg>
+  <p class="empty" id="vide" hidden>Pas encore assez de mesures sur cette période.</p>
+
+  <div class="axis-label">Temps</div>
+</section>
+
+{% endblock %}

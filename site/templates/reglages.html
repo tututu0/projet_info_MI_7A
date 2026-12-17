@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block titre %}Réglages{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='reglages.js') }}" defer></script>{% endblock %}
+{% block contenu %}
+
+<section class="page-title">
+  <h1>Réglages</h1>
+  <p>État du boîtier, commandes et seuils de détection</p>
+</section>
+
+<!-- État du boîtier -->
+<div class="stats" id="systeme"></div>
+
+<section class="panel">
+  <h2>Commandes</h2>
+  <p class="subtitle">Le jeton d'administration est demandé pour toutes les actions de cette page.</p>
+  <div class="actions">
+    <input type="password" id="jeton" placeholder="Jeton d'administration" autocomplete="off">
+    <button class="btn danger" style="margin-top:0" onclick="couperAlarme()">Couper l'alarme</button>
+    <button class="btn" onclick="action('alarme/tester')">Tester l'alarme</button>
+    <button class="btn" onclick="action('calibrer')">Recalibrer</button>
+  </div>
+  <p class="message" id="message"></p>
+</section>
+
+<form id="formulaire" onsubmit="enregistrer(event)">
+  <section class="panel">
+    <h2>Seuils de détection</h2>
+    <p class="subtitle">Écart toléré par rapport à la référence mesurée pendant la calibration</p>
+    <div class="settings-grid" id="seuils"></div>
+  </section>
+  <section class="panel">
+    <h2>Déclenchement de l'alarme</h2>
+    <p class="subtitle">Combien de types d'anomalies, et en combien de temps, pour allumer la LED et le buzzer</p>
+    <div class="settings-grid" id="alarme"></div>
+  </section>
+  <section class="panel">
+    <h2>Fonctionnement</h2>
+    <p class="subtitle">Calibration, fréquence des mesures et conservation des données</p>
+    <div class="settings-grid" id="fonctionnement"></div>
+    <div class="actions">
+      <button class="btn primary" type="submit">Enregistrer les réglages</button>
+      <button class="btn" type="button" onclick="chargerReglages()">Annuler les modifications</button>
+    </div>
+  </section>
+</form>
+
+{% endblock %}

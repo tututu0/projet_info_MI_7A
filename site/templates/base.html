@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block titre %}{% endblock %} — Anomalify</title>
+<script>if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='commun.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <a class="brand" href="/">Surveillance</a>
+  <div class="header-right">
+    <nav>
+      <a href="/" class="{{ 'active' if page == 'accueil' }}">Vue d'ensemble</a>
+      <a href="/historique" class="{{ 'active' if page == 'historique' }}">Historique</a>
+      <a href="/reglages" class="{{ 'active' if page == 'reglages' }}">Réglages</a>
+    </nav>
+    <div class="theme">
+      <button id="lightBtn" onclick="setTheme('light')">☼ Clair</button>
+      <button id="darkBtn" onclick="setTheme('dark')">☾ Sombre</button>
+    </div>
+  </div>
+</header>
+
+{% block contenu %}{% endblock %}
+
+<div class="footer">
+  <span id="connexion"><span class="dot off"></span>Connexion au boîtier…</span>
+  <span>Anomalify · Projet MI 7A</span>
+</div>
+
+</div>
+</body>
+</html>

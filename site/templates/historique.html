@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block titre %}Historique{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='historique.js') }}" defer></script>{% endblock %}
+{% block contenu %}
+
+<section class="page-title">
+  <h1>Historique</h1>
+  <p>Anomalies détectées et alarmes déclenchées par le boîtier</p>
+</section>
+
+<div class="filters">
+  <label class="field"><span>Période</span>
+    <select id="heures" onchange="chargerHistorique()">
+      <option value="1">Dernière heure</option>
+      <option value="24" selected>Dernières 24 h</option>
+      <option value="168">7 derniers jours</option>
+      <option value="336">14 derniers jours</option>
+    </select>
+  </label>
+  <label class="field"><span>Type</span>
+    <select id="type" onchange="chargerHistorique()">
+      <option value="">Tous</option>
+      <option value="luminosite">Luminosité</option>
+      <option value="son">Son</option>
+      <option value="temperature">Température</option>
+      <option value="mouvement">Mouvement</option>
+    </select>
+  </label>
+</div>
+
+<!-- Nombre d'anomalies pour chaque capteur -->
+<div class="stats" id="compteurs"></div>
+
+<section class="panel">
+  <h2>Anomalies dans le temps</h2>
+  <p class="subtitle" id="sousTitre">Nombre d'anomalies par heure</p>
+  <div class="chart-label" id="total"></div>
+
+  <svg class="chart" viewBox="0 0 820 140" preserveAspectRatio="none">
+    <g>
+      <line class="grid-line" x1="34" y1="14" x2="812" y2="14"/>
+      <line class="grid-line" x1="34" y1="40" x2="812" y2="40"/>
+      <line class="grid-line" x1="34" y1="66" x2="812" y2="66"/>
+      <line class="grid-line" x1="34" y1="92" x2="812" y2="92"/>
+      <line class="grid-line" x1="34" y1="118" x2="812" y2="118"/>
+      <text x="8" y="17" id="h0"></text>
+      <text x="8" y="43" id="h1"></text>
+      <text x="8" y="69" id="h2"></text>
+      <text x="8" y="95" id="h3"></text>
+      <text x="15" y="121">0</text>
+    </g>
+    <path id="tempsZone" d="" fill="#f05223" opacity=".09"/>
+    <path id="tempsLigne" d="" fill="none" stroke="#f05223" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <g id="tempsAxe"></g>
+  </svg>
+  <div class="axis-label">Temps</div>
+</section>
+
+<section class="panel">
+  <h2>Alarmes</h2>
+  <p class="subtitle">Déclenchées quand plusieurs types d'anomalies arrivent en même temps</p>
+  <table>
+    <thead><tr><th>Début</th><th>Types d'anomalies</th><th>État</th><th class="hide-sm">Fin</th></tr></thead>
+    <tbody id="alertes"></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Anomalies détectées</h2>
+  <p class="subtitle">Les 200 dernières mesures qui s'écartent de la normale</p>
+  <table>
+    <thead><tr><th>Date et heure</th><th>Type</th><th>Mesure</th><th>Alarme</th></tr></thead>
+    <tbody id="anomalies"></tbody>
+  </table>
+</section>
+
+{% endblock %}
